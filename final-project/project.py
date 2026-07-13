@@ -114,6 +114,23 @@ class StudentManagement:
         else:
             print("Error: Only Course objects can be added.")
 
+    def sort_by_gpa(self):
+
+        arr = self.students.copy()
+        n = len(arr)
+        
+        for i in range(n):
+            a = False
+            for j in range(0, n - i - 1):
+                if arr[j].student_gpa() > arr[j + 1].student_gpa():
+                    arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                    a = True
+        
+            if not a:
+                break
+        return arr
+
+
     def gpas_average(self):
         if not self.students:
             return 0
@@ -148,3 +165,5 @@ class StudentManagement:
         failed = np.sum(gpas < pass_threshold)
 
         return f"{passed} student passed\n{failed} student failed"
+    
+
