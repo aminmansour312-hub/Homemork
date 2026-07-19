@@ -1,4 +1,6 @@
 import numpy as np
+import json
+from pathlib import Path
 
 class Person:
     
@@ -28,7 +30,13 @@ class Student(Person):
 
     @property
     def scores(self):
-        return self._scores
+        student_scores = ""
+        counter = 0
+        for i , j in self._scores.items():
+            counter += 1
+            student_scores += f"{counter} - {i} : {j}\n"
+
+        return student_scores
     
     # تبیل نمره ..........................................................................................
     
@@ -63,7 +71,7 @@ class Student(Person):
         print(f"## Student: {super().__str__()}")
         for i in self._scores:
             print(f"-- {i}: {self._scores[i]}")
-        print("$$",f"{self.student_gpa():.2f}")
+        print("$$",f"GPA: {self.student_gpa():.2f}")
     
     # دسترسی اسان به نمرات .............................................................................
     
@@ -81,13 +89,41 @@ class Course:
         self.credits = credits 
 
 class StudentManagement:
+
+    DATA_FILE = Path(__file__).with_name("students.json")
+
     def __init__(self):
         self.students = [] # ==>  لیست تمامی دانشجو ها که در اون ابجکت های کلاس student قرار میگره
         self.courses = [] # ==> لیست تمامی دروس که در این ابجکت های کلاس courses قرار میگیره
 
+    def save_to_file(self, filename=DATA_FILE):
+        data = {
+            "courses": [
+                {
+                    "name": course.name,
+                    "credits": course.credits
+                }
+                for course in self.courses
+            ],
+            "students": [
+                {
+                    "first_name": student.first_name,
+                    "last_name": student.last_name,
+                    "student_id": student._student_id,
+                    "scores": student._scores,
+                    "credits": student._credits
+                }
+                for student in self.students
+            ]
+        }
+
+        with open(filename, "w") as file:
+            json.dump(data, file, indent=4)
+
     def add_student(self, student): # ورودی حتما باید یک ابجکت از کلاس Student باشد
         if isinstance(student, Student):
             self.students.append(student)
+            self.save_to_file()
         else:
             print("Error: Only Student objects can be added.")
 
@@ -95,13 +131,7 @@ class StudentManagement:
         if student in self.students:
             self.students.remove(student)
             Person.total_students -= 1
-
-            # غیرفعال کردن داده‌های دانشجو
-            student.first_name = None
-            student.last_name = None
-            student._student_id = None
-            student._scores.clear()
-            student._credits.clear()
+            self.save_to_file()
 
             print("Student removed successfully.")
         else:
@@ -111,8 +141,27 @@ class StudentManagement:
     def add_course(self, course): # ورودی حتما باید یک ابجکت از کلاس Course باشد
         if isinstance(course, Course):
             self.courses.append(course)
+            self.save_to_file()
         else:
             print("Error: Only Course objects can be added.")
+
+
+    def set_score(self, student, course, score):
+        
+            if student in self.students: # ==> بررسی می‌کنیم که آیا دانشجو در سیستم ما هست یا خیر
+                student.add_score(course, score)
+                self.save_to_file()
+            else:
+                print("Error: Student not found in the system ! ")
+
+    def transcript(self, student):
+        if student in self.students:
+            return student.transcript()
+        else:
+            return "Error: Student not found in the system ! "
+
+
+
 
     def sort_by_gpa(self):
 
@@ -140,12 +189,7 @@ class StudentManagement:
         gpa_list_array = np.array(gpa_list)
         return np.mean(gpa_list_array)
     
-    def set_score(self, student, course, score):
     
-        if student in self.students: # ==> بررسی می‌کنیم که آیا دانشجو در سیستم ما هست یا خیر
-            student.add_score(course, score)
-        else:
-            print("Error: Student not found in the system ! ")
 
     def get_min_max_gpa(self):
         gpas = np.array([s.student_gpa() for s in self.students])
@@ -154,7 +198,7 @@ class StudentManagement:
     
     def get_gpa_std(self):
         gpas = np.array([s.student_gpa() for s in self.students])
-        if gpas.size == 0: return 0 # ==> اگه هیچ معدلی ثبت نشده خالی برگردون
+        if gpas.size == 0: return 0 # ==> اگه هیچ معدلی ثبت نشده 0 برگردون
         return np.std(gpas)
     
     def get_pass_fail_stats(self, pass_threshold=10): # ==> قابلیت دادن حداقل نمره قبولی

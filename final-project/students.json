@@ -1,0 +1,78 @@
+{
+    "courses": [
+        {
+            "name": "Mathematics",
+            "credits": 3
+        },
+        {
+            "name": "Physics",
+            "credits": 2
+        },
+        {
+            "name": "Chemistry",
+            "credits": 4
+        }
+    ],
+    "students": [
+        {
+            "first_name": "Ali",
+            "last_name": "Ahmadi",
+            "student_id": 1,
+            "scores": {
+                "Mathematics": 18,
+                "Physics": 16,
+                "Chemistry": 19
+            },
+            "credits": {
+                "Mathematics": 3,
+                "Physics": 2,
+                "Chemistry": 4
+            }
+        },
+        {
+            "first_name": "Sara",
+            "last_name": "Mohammadi",
+            "student_id": 2,
+            "scores": {
+                "Mathematics": 14,
+                "Physics": 13,
+                "Chemistry": 15
+            },
+            "credits": {
+                "Mathematics": 3,
+                "Physics": 2,
+                "Chemistry": 4
+            }
+        },
+        {
+            "first_name": "Reza",
+            "last_name": "Hosseini",
+            "student_id": 3,
+            "scores": {
+                "Mathematics": 9,
+                "Physics": 11,
+                "Chemistry": 10
+            },
+            "credits": {
+                "Mathematics": 3,
+                "Physics": 2,
+                "Chemistry": 4
+            }
+        },
+        {
+            "first_name": "Neda",
+            "last_name": "Karimi",
+            "student_id": 4,
+            "scores": {
+                "Mathematics": 9,
+                "Physics": 11,
+                "Chemistry": 10
+            },
+            "credits": {
+                "Mathematics": 3,
+                "Physics": 2,
+                "Chemistry": 4
+            }
+        }
+    ]
+}
