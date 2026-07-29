@@ -65,6 +65,7 @@ class Student(Person):
         for i in self._scores:
             s += (self._scores[i] * self._credits[i])
         return  s / sum(self._credits.values())
+    
     # کارنامه دانشجو ...................................................................................
 
     def transcript(self):
@@ -120,12 +121,13 @@ class StudentManagement:
         with open(filename, "w") as file:
             json.dump(data, file, indent=4)
 
+
     def add_student(self, student): # ورودی حتما باید یک ابجکت از کلاس Student باشد
         if isinstance(student, Student):
             self.students.append(student)
             self.save_to_file()
         else:
-            print("Error: Only Student objects can be added.")
+            raise TypeError("Error: Only Student objects can be added")
 
     def remove_student(self, student):
         if student in self.students:
@@ -133,9 +135,9 @@ class StudentManagement:
             Person.total_students -= 1
             self.save_to_file()
 
-            print("Student removed successfully.")
+            print("Student removed successfully")
         else:
-            print("Error: Student not found in the system.")
+            raise ValueError("Error: Student not found in the system")
 
 
     def add_course(self, course): # ورودی حتما باید یک ابجکت از کلاس Course باشد
@@ -143,7 +145,7 @@ class StudentManagement:
             self.courses.append(course)
             self.save_to_file()
         else:
-            print("Error: Only Course objects can be added.")
+            raise TypeError("Error: Only Course objects can be added")
 
 
     def set_score(self, student, course, score):
@@ -152,13 +154,13 @@ class StudentManagement:
                 student.add_score(course, score)
                 self.save_to_file()
             else:
-                print("Error: Student not found in the system ! ")
+                raise ValueError("Error: Student not found in the system !")
 
     def transcript(self, student):
         if student in self.students:
             return student.transcript()
         else:
-            return "Error: Student not found in the system ! "
+            return "Error: Student not found in the system !"
 
 
 
